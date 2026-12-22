@@ -169,14 +169,14 @@ def build_logo(kind, variant):
 def favicon():
     c = {"text": MINT, "accent": MINT, "accent2": ORANGE}
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="{INK}"/>'
-           f'{mark_hexbars(c)}</svg>')
+           f'<g transform="translate(24 24) scale(.8) translate(-24 -24)">{mark_rings(c)}</g></svg>')
     (BRAND / "favicon.svg").write_text(svg, encoding="utf-8")
 
 
 NAMES = {
-    1: ("Hexágono · barras ascendentes", "Hex Growth", "Refuerza el motivo de hexágonos del sitio. Las barras sugieren crecimiento financiero y la serif aporta autoridad y cercanía. Es la opción por defecto del sitio."),
+    1: ("Hexágono · barras ascendentes", "Hex Growth", "Refuerza el motivo de hexágonos del sitio. Las barras sugieren crecimiento financiero y la serif aporta autoridad y cercanía. "),
     2: ("Monograma V · flecha de crecimiento", "V Ascend", "Un azulejo con una V (de Sinver) cuyo trazo derecho se convierte en flecha ascendente. Tipografía sans en mayúsculas espaciadas: más corporativa y tecnológica."),
-    3: ("Anillos entrelazados", "Rings", "Dos círculos que se solapan: el cliente y el asesor, trabajando juntos. Minúsculas en sans gruesa: moderno, amable y muy legible en tamaños pequeños."),
+    3: ("Anillos entrelazados", "Rings", "Dos círculos que se solapan: el cliente y el asesor, trabajando juntos. Minúsculas en sans gruesa: moderno, amable y muy legible en tamaños pequeños. Es la opción por defecto del sitio."),
     4: ("Monograma serif · guiño al logo original", "Serif S", "Una S cursiva dentro de un círculo y un wordmark cursivo que recuerda al logotipo manuscrito actual de Sinver. La más elegante y tradicional."),
 }
 
@@ -222,9 +222,9 @@ header{{padding:48px 24px 8px;max-width:1100px;margin:auto}} h1{{font-size:2rem;
 </section></body></html>"""
     (LOGOS / "index.html").write_text(page, encoding="utf-8")
 
-    # default logo = option 1
-    (BRAND / "logo-light.svg").write_text(build_logo(1, "light"), encoding="utf-8")
-    (BRAND / "logo-dark.svg").write_text(build_logo(1, "dark"), encoding="utf-8")
+    # default logo = option 3 (Rings)
+    (BRAND / "logo-light.svg").write_text(build_logo(3, "light"), encoding="utf-8")
+    (BRAND / "logo-dark.svg").write_text(build_logo(3, "dark"), encoding="utf-8")
     og_image()
     print("brand assets generated")
 
