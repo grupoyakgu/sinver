@@ -1,6 +1,7 @@
 (function () {
   var d = document, root = d.documentElement;
   root.classList.add("js");
+  try { var q = new URLSearchParams(location.search).get("v"); if (q) sessionStorage.setItem("sv-v", q); var v = sessionStorage.getItem("sv-v"); if (v === "b") root.setAttribute("data-v", "b"); } catch (e) {}
 
   // sticky header
   var header = d.querySelector(".site-header");

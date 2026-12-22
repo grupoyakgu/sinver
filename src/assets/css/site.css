@@ -275,3 +275,20 @@ a:hover > .more svg, .more:hover svg, a:hover .more svg { transform: translateX(
 /* ---------- reveal */
 .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
 .js .reveal.in { opacity: 1; transform: none; }
+
+/* ======= Variant B (preview with ?v=b): breaks away from the hexagon / V-shape / dashed-pin look ======= */
+html[data-v="b"] .hero::before, html[data-v="b"] .hero::after, html[data-v="b"] .hero-vee { display: none; }
+html[data-v="b"] .hero { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 70px), 0 100%); padding-bottom: 20px; }
+html[data-v="b"] .hex-bg { background: radial-gradient(rgba(75,232,196,.28) 1.4px, transparent 1.6px) 0 0/28px 28px; opacity: .55; mask-image: linear-gradient(100deg, transparent 20%, #000 80%); -webkit-mask-image: linear-gradient(100deg, transparent 20%, #000 80%); }
+html[data-v="b"] .hero-in { padding-bottom: 210px; }
+html[data-v="b"] .hero-sub .hero-in { padding-bottom: 170px; }
+html[data-v="b"] .hero-in::before { content: ""; position: absolute; right: -180px; top: 40px; width: 640px; height: 640px; border-radius: 50%; background: radial-gradient(circle, rgba(75,232,196,.22), transparent 66%); pointer-events: none; z-index: -1; }
+html[data-v="b"] .eyebrow { display: inline-flex; align-items: center; gap: 12px; }
+html[data-v="b"] .eyebrow::before { content: ""; width: 34px; height: 3px; border-radius: 3px; background: var(--orange); }
+html[data-v="b"] .btn { border-radius: 999px; }
+html[data-v="b"] .hero-card { border-radius: 28px; background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); }
+html[data-v="b"] .card, html[data-v="b"] .row, html[data-v="b"] .post-card, html[data-v="b"] .form-wrap, html[data-v="b"] .contact-card { border-radius: 28px; }
+html[data-v="b"] .card-n { align-self: flex-start; background: var(--ink); color: var(--mint); display: inline-block; padding: 6px 10px; border-radius: 999px; }
+html[data-v="b"] .band { clip-path: polygon(0 40px, 100% 0, 100% 100%, 0 100%); padding-top: 40px; }
+html[data-v="b"] .band .hex-bg { opacity: .5; }
+@media (max-width: 680px) { html[data-v="b"] .hero { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 36px), 0 100%); } }
