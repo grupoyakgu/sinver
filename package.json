@@ -1,0 +1,10 @@
+{
+  "name": "sinver",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sinver Consultoría Profesional – static multilingual site (es/en/it) for Vercel",
+  "scripts": {
+    "build": "python3 build.py"
+  }
+}
