@@ -322,7 +322,7 @@ def item_rows(lang, items, images, intro_key=None):
     return "\n".join(rows)
 
 
-def build_home(lang):
+def build_home(lang, variant=None):
     L = LANGS[lang]
     h = L["home"]
     ui = L["ui"]
@@ -349,18 +349,38 @@ def build_home(lang):
   <div class="post-body"><time datetime="{posts_i18n.POSTS[pid]['date']}">{esc(fmt_date(lang, posts_i18n.POSTS[pid]['date']))}</time>
   <h3>{esc(t)}</h3><p>{esc(ex)}</p><span class="more">{esc(ui['read_more'])} {ICONS['arrow']}</span></div>
 </a>"""
-    body = f"""
-<section class="hero hero-home">
+    cta_row = f"""<div class="hero-cta">
+        <a class="btn btn-orange" href="{page_path(lang, 'contact')}">{esc(h['cta1'])}</a>
+        <a class="btn btn-ghost" href="#servicios">{esc(h['cta2'])}</a>
+      </div>"""
+    if variant == "hero1":
+        hero_html = f"""<section class="hero hero-home hero-photo">
+  <picture class="hero-bg" aria-hidden="true">
+    <source media="(max-width: 700px)" srcset="/images/hero1-m.webp">
+    <img src="/images/hero1.webp" alt="" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">{esc(h['eyebrow'])}</p>
+      <h1>{highlight_tail(h['h1'], 2)}</h1>
+      <p class="lead">{esc(h['sub'])}</p>
+      {cta_row}
+    </div>
+    <ul class="hero-badges" aria-label="{esc(h['intro_h'])}">
+      <li><strong>{esc(h['stat_value'])}</strong><span>{esc(h['stat_label'])}</span></li>
+    </ul>
+  </div>
+</section>"""
+    else:
+        hero_html = f"""<section class="hero hero-home">
   <div class="hex-bg" aria-hidden="true"></div>
   <div class="wrap hero-in hero-grid">
     <div>
       <p class="eyebrow">{esc(h['eyebrow'])}</p>
       <h1>{highlight_tail(h['h1'], 2)}</h1>
       <p class="lead">{esc(h['sub'])}</p>
-      <div class="hero-cta">
-        <a class="btn btn-orange" href="{page_path(lang, 'contact')}">{esc(h['cta1'])}</a>
-        <a class="btn btn-ghost" href="#servicios">{esc(h['cta2'])}</a>
-      </div>
+      {cta_row}
     </div>
     <aside class="hero-card" aria-label="{esc(h['intro_h'])}">
       <div class="stat"><strong>{esc(h['stat_value'])}</strong><span>{esc(h['stat_label'])}</span></div>
@@ -368,7 +388,9 @@ def build_home(lang):
     </aside>
   </div>
   <svg class="hero-vee" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L688 110Q720 124 752 110L1440 0V121H0Z" fill="var(--paper)"/></svg>
-</section>
+</section>"""
+    body = f"""
+{hero_html}
 
 <section class="intro wrap">
   <div class="intro-l">
@@ -398,6 +420,8 @@ def build_home(lang):
     <div class="post-grid">{news}</div>
   </div>
 </section>"""
+    if variant:
+        return layout(lang, "home", h["title"], h["description"], body, alt_pages("home"), noindex=True)
     return layout(lang, "home", h["title"], h["description"], body, alt_pages("home"))
 
 
@@ -670,6 +694,8 @@ def main():
         write(page_path(lang, "contact"), build_contact(lang))
         write(page_path(lang, "client"), build_client(lang))
         write(page_path(lang, "legal"), build_legal(lang))
+    # private design preview pages (noindex, not in sitemap)
+    write("/hero1/", build_home("es", "hero1"))
     # 404 (es)
     (OUT / "404.html").write_text(build_404("es"), encoding="utf-8")
     copy_assets()
@@ -677,7 +703,7 @@ def main():
     for p in sorted(OUT.rglob("index.html")):
         rel = "/" + str(p.parent.relative_to(OUT)).replace("\\", "/") + "/"
         rel = "/" if rel == "/./" else rel
-        if not rel.startswith("/logos/"):
+        if not rel.startswith(("/logos/", "/hero")):
             urls.append(rel)
     sm = "".join(f"<url><loc>{BASE_URL}{u}</loc></url>" for u in urls)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>', encoding="utf-8")
