@@ -354,3 +354,11 @@ html[data-v="b"] .band .hex-bg { opacity: .5; }
 .hero-badges strong { font-size: clamp(2.5rem, 6.4vh, 3.3rem); }
 .hero-badges span { font-size: 1.02rem; line-height: 1.4; }
 @media (max-width: 680px) { .hero-badges li { padding: 14px 20px; max-width: 340px; } .hero-badges strong { font-size: 2.6rem; } .hero-badges span { font-size: .95rem; } }
+
+/* default home hero: leave a strip of the next section visible above the fold */
+.hero-home:not(.hero-photo) { height: clamp(520px, calc(100vh - 110px), 840px); height: clamp(520px, calc(100svh - 110px), 840px); display: flex; align-items: center; }
+.hero-home:not(.hero-photo) .hero-in { padding: 96px 0 90px; width: min(var(--wrap), 100% - 48px); }
+@media (max-width: 920px) { .hero-home:not(.hero-photo) { height: auto; min-height: calc(100svh - 110px); } .hero-home:not(.hero-photo) .hero-in { padding: 120px 0 110px; } }
+@media (max-height: 720px) and (min-width: 921px) { .hero-home:not(.hero-photo) .chips { display: none; } .hero-home:not(.hero-photo) .hero-card { padding: 24px 28px; } .hero-home:not(.hero-photo) .hero-in { padding: 90px 0 84px; } }
+@media (max-width: 680px) { .hero-home:not(.hero-photo) .hero-in { padding: 100px 0 100px; } .hero-home:not(.hero-photo) .hero-card { padding: 22px 24px; } .hero-home:not(.hero-photo) .chips { margin-top: 16px; padding-top: 16px; } .hero-home:not(.hero-photo) .chips li { padding: 6px 12px; font-size: 13px; } }
+@media (max-width: 680px) { .hero-home:not(.hero-photo) .chips { display: none; } .hero-home:not(.hero-photo) .hero-in { padding: 96px 0 84px; } }
