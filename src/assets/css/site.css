@@ -362,3 +362,7 @@ html[data-v="b"] .band .hex-bg { opacity: .5; }
 @media (max-height: 720px) and (min-width: 921px) { .hero-home:not(.hero-photo) .chips { display: none; } .hero-home:not(.hero-photo) .hero-card { padding: 24px 28px; } .hero-home:not(.hero-photo) .hero-in { padding: 90px 0 84px; } }
 @media (max-width: 680px) { .hero-home:not(.hero-photo) .hero-in { padding: 100px 0 100px; } .hero-home:not(.hero-photo) .hero-card { padding: 22px 24px; } .hero-home:not(.hero-photo) .chips { margin-top: 16px; padding-top: 16px; } .hero-home:not(.hero-photo) .chips li { padding: 6px 12px; font-size: 13px; } }
 @media (max-width: 680px) { .hero-home:not(.hero-photo) .chips { display: none; } .hero-home:not(.hero-photo) .hero-in { padding: 96px 0 84px; } }
+
+/* dropdown: invisible bridge so the menu doesn't close while the pointer crosses the gap */
+.sub::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+@media (max-width: 920px) { .sub::before { display: none; } }

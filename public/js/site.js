@@ -1,7 +1,6 @@
 (function () {
   var d = document, root = d.documentElement;
   root.classList.add("js");
-  try { /* design B is now the default (data-v="b" set in the HTML) */
 
   // sticky header
   var header = d.querySelector(".site-header");
