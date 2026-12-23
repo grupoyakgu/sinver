@@ -318,3 +318,25 @@ html[data-v="b"] .band .hex-bg { opacity: .5; }
   .hero-shade { background: linear-gradient(180deg, rgba(0,32,37,.95) 0%, rgba(0,32,37,.82) 42%, rgba(0,32,37,0) 78%); }
   .hero-badges { position: absolute; left: 0; bottom: 70px; margin: 0; }
 }
+
+/* hero1: everything above the fold (one viewport tall) */
+.hero-photo { height: 100vh; height: 100svh; min-height: 560px; max-height: 1080px; }
+.hero-photo .hero-bg img { object-position: 62% 78%; }
+.hero-photo .hero-in { padding: clamp(84px, 13vh, 130px) 0 clamp(70px, 11vh, 110px); justify-content: center; }
+.hero-photo .hero-copy { max-width: 760px; }
+.hero-photo h1 { max-width: 13em; font-size: clamp(2.1rem, min(4.6vw, 8.6vh), 4.3rem); margin-bottom: .35em; }
+.hero-photo .eyebrow { margin-bottom: clamp(12px, 2.4vh, 22px); }
+.hero-photo .lead { font-size: clamp(1rem, min(1.6vw, 2.8vh), 1.3rem); margin-bottom: 0; }
+.hero-photo .hero-cta { margin-top: clamp(18px, 3.6vh, 32px); }
+.hero-photo .btn { padding: clamp(12px, 2vh, 16px) 24px; }
+.hero-badges { margin-top: clamp(18px, 3.6vh, 34px); }
+.hero-badges li { padding: 12px 20px; gap: 14px; border-radius: 18px; }
+.hero-badges strong { font-size: clamp(2rem, 5vh, 2.6rem); }
+.hero-badges span { font-size: .88rem; }
+@media (max-width: 680px) {
+  .hero-photo { min-height: 600px; }
+  .hero-photo .hero-in { padding: 96px 0 0; justify-content: flex-start; }
+  .hero-photo h1 { font-size: clamp(2rem, 9.5vw, 2.6rem); }
+  .hero-photo .hero-bg img { object-position: 62% 100%; }
+  .hero-badges { position: absolute; left: 0; bottom: 56px; margin: 0; }
+}
