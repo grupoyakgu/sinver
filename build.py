@@ -353,11 +353,11 @@ def build_home(lang, variant=None):
         <a class="btn btn-orange" href="{page_path(lang, 'contact')}">{esc(h['cta1'])}</a>
         <a class="btn btn-ghost" href="#servicios">{esc(h['cta2'])}</a>
       </div>"""
-    if variant == "hero1":
-        hero_html = f"""<section class="hero hero-home hero-photo">
+    if variant:
+        hero_html = f"""<section class="hero hero-home hero-photo hero-{variant}">
   <picture class="hero-bg" aria-hidden="true">
-    <source media="(max-width: 700px)" srcset="/images/hero1-m.webp">
-    <img src="/images/hero1.webp" alt="" fetchpriority="high" decoding="async">
+    <source media="(max-width: 700px)" srcset="/images/{variant}-m.webp">
+    <img src="/images/{variant}.webp" alt="" fetchpriority="high" decoding="async">
   </picture>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap hero-in">
@@ -695,7 +695,8 @@ def main():
         write(page_path(lang, "client"), build_client(lang))
         write(page_path(lang, "legal"), build_legal(lang))
     # private design preview pages (noindex, not in sitemap)
-    write("/hero1/", build_home("es", "hero1"))
+    for v in ("hero1", "hero2"):
+        write(f"/{v}/", build_home("es", v))
     # 404 (es)
     (OUT / "404.html").write_text(build_404("es"), encoding="utf-8")
     copy_assets()

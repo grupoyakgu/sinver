@@ -340,3 +340,11 @@ html[data-v="b"] .band .hex-bg { opacity: .5; }
   .hero-photo .hero-bg img { object-position: 62% 100%; }
   .hero-badges { position: absolute; left: 0; bottom: 56px; margin: 0; }
 }
+
+/* hero2: bright photo, subjects on the right */
+.hero-hero2 .hero-bg img { object-position: 72% 60%; }
+.hero-hero2 .hero-shade { background:
+  linear-gradient(90deg, rgba(0,32,37,.9) 0%, rgba(0,32,37,.74) 30%, rgba(0,32,37,.12) 56%, rgba(0,32,37,0) 75%),
+  linear-gradient(180deg, rgba(0,32,37,.65) 0, rgba(0,32,37,0) 24%); }
+@media (max-width: 920px) { .hero-hero2 .hero-shade { background: linear-gradient(180deg, rgba(0,32,37,.9) 0%, rgba(0,32,37,.7) 48%, rgba(0,32,37,.05) 88%); } }
+@media (max-width: 680px) { .hero-hero2 .hero-bg img { object-position: 50% 100%; } }
